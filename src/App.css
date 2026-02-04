@@ -1,0 +1,253 @@
+*{
+  padding: 0;
+  margin: 0;
+}.App {
+  background-color: #202124;
+  min-height: 100vh;
+  padding: 20px;
+  color: #fff;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+}
+
+h1 {
+  font-size: 24px;
+  color: #fff;
+  padding: 16px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.video-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin-bottom: 24px;
+  padding: 0 16px;
+}
+
+.video {
+  position: relative;
+  background-color: #3c4043;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.video video,
+.video img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.video::after {
+  content: attr(data-user-name);
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  color: #fff;
+  font-size: 14px;
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 4px 8px;
+  border-radius: 4px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.myId {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(32, 33, 36, 0.95);
+  padding: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  border-top: 1px solid #3c4043;
+  backdrop-filter: blur(10px);
+}
+
+.MuiTextField-root {
+  background-color: #3c4043;
+  border-radius: 4px;
+  width: 200px;
+}
+
+.MuiTextField-root input {
+  color: #fff;
+}
+
+.MuiTextField-root label {
+  color: #9aa0a6;
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+}
+
+button,
+.MuiIconButton-root {
+  background-color: #3c4043 !important;
+  color: #fff !important;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  background-color: #4f5356 !important;
+  transform: scale(1.05);
+}
+
+button[color="secondary"] {
+  background-color: #ea4335 !important;
+}
+
+button[color="secondary"]:hover {
+  background-color: #dc3626 !important;
+}
+
+.copy-button {
+  background-color: #4caf50;
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+
+.copy-button:hover {
+  background-color: #45a049;
+}
+
+.caller {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  background-color: rgba(60, 64, 67, 0.95);
+  padding: 20px;
+  border-radius: 12px;
+  text-align: left;
+  width: 320px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: slideIn 0.3s ease-out;
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.caller h1 {
+  font-size: 18px;
+  margin: 0;
+  padding: 0;
+  color: #e8eaed;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.caller-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.caller-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.caller-buttons button {
+  border-radius: 4px;
+  width: auto !important;
+  height: 36px;
+  padding: 0 16px !important;
+}
+
+.caller-buttons button:first-child {
+  background-color: #8ab4f8 !important;
+  color: #202124 !important;
+}
+
+.caller-buttons button:last-child {
+  background-color: transparent !important;
+  border: 1px solid #ea4335;
+  color: #ea4335 !important;
+}
+
+.caller-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.caller-status::after {
+  content: "●";
+  animation: blink 1.5s infinite;
+  color: #8ab4f8;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+@media (max-width: 768px) {
+  .myId {
+    flex-wrap: wrap;
+    padding: 12px;
+  }
+  
+  .video-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .caller {
+    width: calc(100% - 48px);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    right: auto;
+  }
+  .controls {
+    flex-direction: column; /* Stack buttons vertically */
+    gap: 30px; /* Add spacing between buttons */
+    position: absolute; /* Position them relative to the container */
+    bottom: 21px;
+    left: 92%;
+    transform: translateX(-50%); /* Adjust to center properly */
+    z-index: 10; 
+  }
+}
